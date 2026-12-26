@@ -27,6 +27,7 @@ article:
   related_articles: "Related"
   reply_by_email: "Odpowiedz przez email"
   reply_to: "Odpowiedź na {{ .Title }}"
+  opens_new_tab: "otwiera się w nowej karcie"
 
 a11y:
   title: "Ustawienia dostępności"
@@ -65,6 +66,8 @@ search:
   open_button_title: "Szukaj (/)"
   close_button_title: "Zamknij (Esc)"
   input_placeholder: "Szukaj"
+  no_results: "Brak wyników"
+  results_count: "Liczba wyników: %d"
 
 sharing:
   email: "Wyślij jako email"

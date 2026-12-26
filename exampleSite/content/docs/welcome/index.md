@@ -32,7 +32,7 @@ Blowfish also handles the work around the content: responsive feature images and
 
 ## Make it work for every reader
 
-Build multilingual sites with translated content, language-specific menus, and built-in interface translations. Blowfish supports RTL and LTR languages in the same project, so the layout adapts with the content. Visitors can also use a site-wide appearance toggle, responsive navigation, and keyboard-friendly search.
+Build multilingual sites with translated content, language-specific menus, and built-in interface translations. Blowfish supports RTL and LTR languages in the same project, so the layout adapts with the content. Visitors can also use a site-wide appearance toggle, responsive navigation, and keyboard-friendly search. The theme's own icon links, such as the social, sharing and menu links, tell screen reader users when they open a new tab, in both their label and their tooltip.
 
 Under the hood, Blowfish uses current Hugo capabilities and Tailwind CSS 4, while keeping the theme’s configuration and content model easy to inspect and own.
 
@@ -54,4 +54,4 @@ Or copy the skill into your project at `.claude/skills/blowfish/`. From there, y
 - New to Blowfish? Start with [Installation]({{< ref "docs/installation" >}}).
 - Ready to shape the site? Read [Getting Started]({{< ref "docs/getting-started" >}}) and [Configuration]({{< ref "docs/configuration" >}}).
 - Want to see what is possible? Explore [Shortcodes]({{< ref "docs/shortcodes" >}}), [Samples]({{< ref "samples" >}}), and the [Showcase]({{< ref "examples" >}}).
-- Moving an existing site? Follow the [Blowfish 3 upgrade guide]({{< ref "guides/202608-upgrade-to-blowfish-v3" >}}).
+- Moving an existing site? Follow the [Blowfish 3 upgrade guide]({{< ref "blog/202608-upgrade-to-blowfish-v3" >}}).

@@ -39,9 +39,14 @@ hotlinkFeatureImage = false
 # smartTOCHideUnfocusedChildren = true
 
 fingerprintAlgorithm = "sha512" # Valid values are "sha512" (default), "sha384", "sha256"
+# inlineCSS = false # inline the stylesheet in <head> instead of linking it
 
 giteaDefaultServer = "https://git.fsfe.org"
 forgejoDefaultServer = "https://codeberg.org"
+
+[release]
+  # lookup = true # Resolve version="latest" on the button shortcode via the API of its repo URL.
+  # version = "v1.0.0" # Used when the lookup returns nothing or lookup = false.
 
 [languageRedirect]
   enabled = false # Enable client-side language redirects for multilingual sites.
@@ -52,6 +57,7 @@ forgejoDefaultServer = "https://codeberg.org"
 
 [seo]
 # metaDescriptionOrder = ["summary", "description", "site"] # Controls the fallback order for the HTML meta description. Valid values are "summary", "description", and "site".
+# disableTitleSuffix = false # Set to true to drop the " · Site Title" suffix from page titles.
 
 [header]
   layout = "basic" # valid options: basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur, floating
@@ -183,6 +189,7 @@ forgejoDefaultServer = "https://codeberg.org"
   # scriptName = ""
   # enableTrackEvent = true
   # integrity = "sha384-YOUR_HASH"
+  # beforeSend = "umamiBeforeSend"
 
 [selineAnalytics]
   # token = "XXXXXX"

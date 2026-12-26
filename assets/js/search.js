@@ -6,6 +6,9 @@ var wrapper = document.getElementById("search-wrapper");
 var modal = document.getElementById("search-modal");
 var input = document.getElementById("search-query");
 var output = document.getElementById("search-results");
+var statusMessage = document.getElementById("search-status");
+var statusTimer = null;
+var statusTerm = "";
 var first = output.firstChild;
 var last = output.lastChild;
 var searchVisible = false;
@@ -23,6 +26,13 @@ modal.addEventListener("click", function (event) {
   event.stopImmediatePropagation();
   return false;
 });
+// With no result to move focus to, Enter in the field submits the form around it.
+// That form has no action, so the browser reloads the page to "?" and the modal
+// is gone. Nothing here is submitted; the query runs on each keystroke.
+modal.addEventListener("submit", function (event) {
+  event.preventDefault();
+});
+
 const shortcutHint = document.getElementById("search-shortcut-hint");
 if (shortcutHint && !/Mac|iPhone|iPad/.test(navigator.platform)) {
   shortcutHint.textContent = "Ctrl K";
@@ -140,6 +150,7 @@ function hideSearch() {
     wrapper.style.visibility = "hidden";
     input.value = "";
     output.innerHTML = "";
+    updateStatus("", 0);
     if (previouslyFocused && typeof previouslyFocused.focus === "function" && document.contains(previouslyFocused)) {
       previouslyFocused.focus();
     } else if (document.activeElement) {
@@ -198,7 +209,10 @@ function executeQuery(term) {
   if (!fuse) {
     return;
   }
-  let results = fuse.search(term);
+  // Fuse answers an empty term with the whole index, so treat a blank field as no
+  // query. Opening with "/" or Ctrl K ends on a keyup in the field that just took
+  // focus, and deleting the last character is a keyup too.
+  let results = term.trim() === "" ? [] : fuse.search(term);
   let resultsHTML = "";
 
   if (results.length > 0) {
@@ -244,4 +258,48 @@ function executeQuery(term) {
     first = output.firstChild.firstElementChild;
     last = output.lastChild.firstElementChild;
   }
+  updateStatus(term, results.length);
+}
+
+// Tell screen readers how many results there are, and show "No results" on screen
+// when a search finds nothing, so an empty list does not look like a search that
+// never ran. One element does both, so the sentence is announced once and read once.
+function updateStatus(term, count) {
+  // Every keyup runs the query again, the arrow keys and Shift included. Only a
+  // changed term is news. Compare it as Fuse gets it: "docs " can find fewer pages
+  // than "docs", so only a blank term is normalised.
+  if (term.trim() === "") {
+    term = "";
+  }
+  if (!statusMessage || term === statusTerm) {
+    return;
+  }
+  statusTerm = term;
+  clearTimeout(statusTimer);
+  // Results replace "No results" on screen at once. The line itself stays while
+  // the reader types on through a term without hits, instead of blinking per key.
+  if (term === "" || count > 0) {
+    statusMessage.classList.add("sr-only");
+  }
+  if (term === "") {
+    statusMessage.textContent = "";
+    return;
+  }
+  // Wait until typing pauses, or every keystroke is announced.
+  statusTimer = setTimeout(function () {
+    var text =
+      count === 0 ? statusMessage.dataset.noResults : statusMessage.dataset.resultsCount.replace("%d", count);
+    var show = function () {
+      statusMessage.textContent = text;
+      statusMessage.classList.toggle("sr-only", count > 0);
+    };
+    // A live region only speaks when its content changes, so a second search with
+    // the same count would go unannounced. Empty it first and write a task later.
+    if (statusMessage.textContent === text) {
+      statusMessage.textContent = "";
+      statusTimer = setTimeout(show, 50);
+    } else {
+      show();
+    }
+  }, 350);
 }

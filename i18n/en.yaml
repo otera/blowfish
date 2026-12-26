@@ -30,6 +30,7 @@ article:
   zen_mode_title:
     enable: "Enable zen mode"
     disable: "Disable zen mode"
+  opens_new_tab: "opens in a new tab"
 
 a11y:
   title: "Accessibility settings"
@@ -73,6 +74,8 @@ search:
   open_button_title: "Search (/ or ⌘K)"
   close_button_title: "Close (Esc)"
   input_placeholder: "Search"
+  no_results: "No results"
+  results_count: "Results: %d"
 
 sharing:
   email: "Send via email"

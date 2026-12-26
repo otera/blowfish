@@ -189,6 +189,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `smartTOC` | _Not set_ | Activate smart Table of Contents, items in view will be highlighted. |
 | `smartTOCHideUnfocusedChildren` | _Not set_ | When smart Table of Contents is turned on, this will hide deeper levels of the table when they are not in focus. |
 | `fingerprintAlgorithm` | `"sha512"` | Hash algorithm for CSS/JS file fingerprinting to prevent browser caching issues. Valid values are `sha512` (default), `sha384`, `sha256`. |
+| `inlineCSS` | `false` | Scrive il foglio di stile in un elemento `<style>` nell'`<head>` invece di collegarlo, eliminando una richiesta che blocca il rendering. Ogni pagina diventa più grande e il CSS non viene più messo in cache tra le pagine. Una Content Security Policy deve consentire gli stili inline, e i percorsi `url()` relativi in `custom.css` vengono risolti rispetto alla pagina. `appearance.js` resta bloccante di proposito: rinviarlo fa lampeggiare lo schema di colori sbagliato. |
 
 ### Header
 
@@ -258,7 +259,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `article.showComments` | `false` | Whether or not the [comments partial]({{< ref "partials#comments" >}}) is included after the article footer. |
 | `article.sharingLinks` | _Not set_ | Which sharing links to display at the end of each article. When not provided, or set to `false` no links will be displayed. Available values are: "bluesky", "email", "facebook", "line", "linkedin", "mastodon", "pinterest", "reddit", "telegram", "twitter", and "whatsapp" |
 | `article.showZenMode` | `false` | Flag to activate Zen Mode reading feature for articles. |
-| `article.externalLinkForceNewTab` | `true` | Flag per aprire i link esterni nel markdown in una nuova scheda. |
+| `article.externalLinkForceNewTab` | `true` | Flag per aprire i link esterni nel markdown in una nuova scheda. Quando si aprono in una nuova scheda, riportano una nota "(si apre in una nuova scheda)" leggibile solo dagli screen reader. Questa impostazione riguarda i link nel markdown; i link del tema stesso che si aprono in una nuova scheda, come le card dei repository e il footer, riportano quella nota in ogni caso. |
 
 ### List
 
@@ -343,6 +344,7 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | `umamiAnalytics.scriptName` | script.js | The name of the `script.js` used for anti-ad-blocking is configured by the environment variable `TRACKER_SCRIPT_NAME` |
 | `umamiAnalytics.enableTrackEvent` | true | When set to `true` track event will add automatically. If you do not want to add track event, set it to `false`. |
 | `umamiAnalytics.integrity` | _Not set_ | Optional SRI hash for the Umami tracking script. When configured, the script uses `crossorigin="anonymous"`. The script host must support CORS, and the hash must be updated whenever the script changes. |
+| `umamiAnalytics.beforeSend` | _Not set_ | Nome di una funzione JavaScript globale che Umami chiama prima di inviare i dati, per modificarli o scartarli. Consulta la [documentazione Analytics]({{< ref "partials#analytics" >}}) per un esempio. |
 
 ### Seline Analytics
 
@@ -393,6 +395,13 @@ Many of the article defaults here can be overridden on a per article basis by sp
 | Name                     | Default   | Description |
 | ------------------------ | --------- |-------------|
 | `advertisement.adsense` | _Not set_ | Your Google AdSense Publisher ID (e.g. `ca-pub-1234567890abcdef`). Set this parameter to enable AdSense ads on your site. |
+
+### Release
+
+| Nome | Predefinito | Descrizione |
+| --- | --- | --- |
+| `release.lookup` | `true` | Indica se `version="latest"` nello [shortcode `button`]({{< ref "shortcodes#button" >}}) viene risolto in fase di build tramite l'API GitHub o Forgejo/Gitea di `repo` (ultima release, poi tag più recente). Imposta `false` per le build offline. |
+| `release.version` | _Not set_ | Versione mostrata da `version="latest"` quando la ricerca non restituisce nulla o è disattivata. |
 
 ## Other configuration files
 

@@ -274,6 +274,29 @@ Appel à l'action
 Appel à l'action
 {{< /button >}}
 
+**Exemple avec icône et version :**
+
+Les boutons de téléchargement peuvent afficher une icône et un badge de version à côté du libellé.
+
+<!-- prettier-ignore-start -->
+| Paramètre | Description |
+| --- | --- |
+| `icon` | **Facultatif.** Nom d'une icône de `assets/icons`, par ex. `download`, `apple` ou `microsoft`. |
+| `iconPosition` | **Facultatif.** `left` (par défaut) ou `right`. |
+| `version` | **Facultatif.** Affiche un badge de version après le libellé. Une valeur fixe comme `v1.2.0` est affichée telle quelle. `latest` est résolu à la compilation : dernière release de `repo`, puis son dernier tag, puis `params.release.version`. Sans `version`, aucun badge n'est affiché. |
+| `repo` | **Obligatoire pour `version="latest"`** sauf si `release.version` est défini. URL du dépôt sur GitHub, Codeberg ou un autre serveur Forgejo/Gitea, par ex. `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel
@@ -433,12 +456,12 @@ Crée un lien mailto obfusqué :
 
 ## Feature grid
 
-Créez des sections de fonctionnalités soignées et adaptatives sans répéter le balisage de présentation. Utilisez `feature-grid` comme conteneur, puis ajoutez un shortcode `feature` pour chaque élément. La grille utilise par défaut trois colonnes sur les grands écrans et peut être configurée sur quatre.
+Créez des sections de fonctionnalités soignées et adaptatives sans répéter le balisage de présentation. Utilisez `feature-grid` comme conteneur, puis ajoutez un shortcode `feature` pour chaque élément. La grille utilise par défaut trois colonnes sur les grands écrans et accepte de une à cinq colonnes.
 
 <!-- prettier-ignore-start -->
 | Paramètre | Description |
 | --- | --- |
-| `columns` | Nombre facultatif de colonnes sur grand écran : `3` (par défaut) ou `4`. |
+| `columns` | Nombre facultatif de colonnes sur grand écran : `1`, `2`, `3` (par défaut), `4` ou `5`. Toute autre valeur utilise `3`. |
 | `icon` | Nom de l'icône d'une fonctionnalité. Par défaut `wand-magic-sparkles`. |
 | `title` | Titre de la fonctionnalité. Markdown est pris en charge. |
 | `url` | Destination facultative du lien de la fonctionnalité. |

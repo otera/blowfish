@@ -274,6 +274,29 @@ Chamada para ação
 Chamada para ação
 {{< /button >}}
 
+**Exemplo com ícone e versão:**
+
+Os botões de transferência podem mostrar um ícone e um distintivo de versão ao lado do texto.
+
+<!-- prettier-ignore-start -->
+| Parâmetro | Descrição |
+| --- | --- |
+| `icon` | **Opcional.** Nome de um ícone em `assets/icons`, por exemplo `download`, `apple` ou `microsoft`. |
+| `iconPosition` | **Opcional.** `left` (predefinição) ou `right`. |
+| `version` | **Opcional.** Mostra um distintivo de versão a seguir ao texto. Um valor fixo como `v1.2.0` é apresentado tal como está. `latest` é resolvido na compilação: release mais recente de `repo`, depois a sua tag mais recente, depois `params.release.version`. Sem `version` não é apresentado nenhum distintivo. |
+| `repo` | **Obrigatório para `version="latest"`**, a não ser que `release.version` esteja definido. URL do repositório no GitHub, Codeberg ou noutro servidor Forgejo/Gitea, por exemplo `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel

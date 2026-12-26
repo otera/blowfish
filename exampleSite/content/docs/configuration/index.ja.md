@@ -189,6 +189,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `smartTOC` | _未設定_ | スマート目次をアクティブにします。表示されている項目が強調表示されます。 |
 | `smartTOCHideUnfocusedChildren` | _未設定_ | スマート目次がオンになっている場合、フォーカスされていないときに、テーブルのより深いレベルが非表示になります。 |
 | `fingerprintAlgorithm` | `"sha512"` | CSS/JSファイルのフィンガープリントに使用するハッシュアルゴリズム。ブラウザキャッシュの問題を防ぎます。有効値は `sha512`（デフォルト）、`sha384`、`sha256`。 |
+| `inlineCSS` | `false` | スタイルシートをリンクする代わりに `<head>` 内の `<style>` 要素に書き込み、レンダリングをブロックするリクエストを 1 つ減らします。各ページが大きくなり、CSS はページ間でキャッシュされなくなります。Content Security Policy でインラインスタイルを許可する必要があり、`custom.css` 内の相対 `url()` パスはページを基準に解決されます。`appearance.js` は意図的にブロッキングのままです: 遅延させると誤ったカラースキームが一瞬表示されます。 |
 
 ### ヘッダー(Header)
 
@@ -258,7 +259,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `article.showComments` | `false` | 記事のフッターの後に [コメントパーシャル]({{< ref "partials#コメント" >}}) を含めるかどうかです。 |
 | `article.sharingLinks` | _未設定_ | 各記事の最後に表示する共有リンクです。指定されていないか、`false` に設定されている場合、リンクは表示されません。使用可能な値は、"bluesky"、"email"、"facebook"、"line"、"linkedin"、"mastodon"、"pinterest"、"reddit"、"telegram"、"twitter"、"whatsapp"です。 |
 | `article.showZenMode` | `false` | 記事のZenモードリーダー機能を有効にするフラグです。 |
-| `article.externalLinkForceNewTab` | `true` | マークダウン内の外部リンクを新しいタブで開くかどうかです。 |
+| `article.externalLinkForceNewTab` | `true` | マークダウン内の外部リンクを新しいタブで開くかどうかです。新しいタブで開く場合は、スクリーンリーダーにのみ読み上げられる「(新しいタブで開きます)」という注記が付きます。この設定が対象とするのはマークダウン内のリンクで、リポジトリカードやフッターなど、テーマ自身が新しいタブで開くリンクには、この設定にかかわらず同じ注記が付きます。 |
 
 ### リスト(List)
 
@@ -343,6 +344,7 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | `umamiAnalytics.scriptName` | script.js | アンチ広告ブロックに使用される `script.js` の名前は、環境変数 `TRACKER_SCRIPT_NAME` で設定されます。 |
 | `umamiAnalytics.enableTrackEvent` | `true` | `true` に設定すると、トラックイベントが自動的に追加されます。トラックイベントを追加したくない場合は、`false` に設定してください。 |
 | `umamiAnalytics.integrity` | _未設定_ | Umami トラッキングスクリプトのオプションの SRI ハッシュ。設定すると `crossorigin="anonymous"` が追加されます。スクリプトの配信元は CORS に対応している必要があり、スクリプトが変更された場合はハッシュの更新が必要です。 |
+| `umamiAnalytics.beforeSend` | _未設定_ | Umami がデータを送信する前に呼び出すグローバル JavaScript 関数の名前。データを変更または破棄できます。例は [Analytics のドキュメント]({{< ref "partials#analytics" >}}) を参照してください。 |
 
 ### Seline Analytics
 
@@ -393,6 +395,13 @@ Blowfish は、テーマの機能を制御する多数の設定パラメータ�
 | 名前                     | デフォルト | 説明                                                               |
 | ------------------------ | ---------- | ------------------------------------------------------------------ |
 | `advertisement.adsense` | _未設定_ | Google AdSense パブリッシャー ID （例：`ca-pub-1234567890abcdef`）。このパラメータを設定すると、サイト上で AdSense 広告が有効になります。 |
+
+### Release
+
+| 名前 | デフォルト | 説明 |
+| --- | --- | --- |
+| `release.lookup` | `true` | [`button` ショートコード]({{< ref "shortcodes#button" >}}) の `version="latest"` をビルド時に `repo` の GitHub または Forgejo/Gitea API で解決するかどうか（最新リリース、次に最新タグ）。オフラインビルドでは `false` に設定します。 |
+| `release.version` | _未設定_ | 検索結果がない場合、または検索が無効な場合に `version="latest"` で表示されるバージョン。 |
 
 ## その他の設定ファイル
 

@@ -1217,5 +1217,65 @@
       "Blog",
       "Portfolio"
     ]
+  },
+  {
+    "title": "talhatabak.com",
+    "url": "https://talhatabak.com",
+    "source": "https://github.com/atalhatabak/talhatabak.com",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Technology Blog"
+    ]
+  },
+  {
+    "title": "ebenhofer.dev",
+    "url": "https://ebenhofer.dev",
+    "source": "https://forgejo.ebenhofer.dev/mario/ebenhofer.dev",
+    "tags": [
+      "Personal site"
+    ]
+  },
+  {
+    "title": "itsec.blog",
+    "url": "https://itsec.blog/",
+    "source": "n/a",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Technology Blog",
+      "Cybersecurity"
+    ]
+  },
+  {
+    "title": "solmos.dev",
+    "url": "https://solmos.dev/en/",
+    "source": "https://github.com/sebastianolmos/solmos",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Portfolio"
+    ]
+  },
+  {
+    "title": "aeciopires.com",
+    "url": "https://aeciopires.com/en/",
+    "source": "https://github.com/aeciopires/blog-aeciopires",
+    "tags": [
+      "Personal site",
+      "Blog",
+      "Technology Blog",
+      "DevOps"
+    ]
+  },
+  {
+    "title": "chetan-thapliyal.cloud",
+    "url": "https://chetan-thapliyal.cloud/",
+    "source": "n/a",
+    "tags": [
+      "Personal site",
+      "Portfolio",
+      "Blog"
+    ]
   }
 ]

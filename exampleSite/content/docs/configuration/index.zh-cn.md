@@ -193,6 +193,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `smartTOC` | 无 | 开启智能目录，视图中的项目将会被高亮显示。 |
 | `smartTOCHideUnfocusedChildren` | 无 | 当开启智能目录，如果目录级别不再被聚焦时，将会隐藏更深层次的目录。 |
 | `fingerprintAlgorithm` | `"sha512"` | CSS/JS文件指纹的哈希算法，防止浏览器缓存问题。有效值为 `sha512`（默认）、`sha384`、`sha256`。 |
+| `inlineCSS` | `false` | 将样式表写入 `<head>` 中的 `<style>` 元素，而不是通过链接引入，从而减少一个阻塞渲染的请求。每个页面都会变大，且 CSS 不再在页面之间缓存。内容安全策略（CSP）必须允许内联样式，`custom.css` 中的相对 `url()` 路径将相对于页面解析。`appearance.js` 有意保持阻塞：延迟加载会导致配色方案闪烁。 |
 
 ### 页头
 
@@ -262,7 +263,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `article.showComments` | `false` | 是否在文章末尾添加 [评论部分]({{< ref "partials#comments" >}})。 |
 | `article.sharingLinks` | _无_ | 在文章末尾显示的分享链接。如果没有提供或设置为 `false`，则不会显示任何分享链接。可用的值包括："bluesky"、"email"、"facebook"、"line"、"linkedin"、"mastodon"、"pinterest"、"reddit"、"telegram"、"twitter"和"whatsapp" |
 | `article.showZenMode` | `false` | 指定是否激活文章阅读的禅模式，即隐藏常规的界面元素。 |
-| `article.externalLinkForceNewTab` | `true` | 是否强制 Markdown 中的外部链接在新标签页中打开。 |
+| `article.externalLinkForceNewTab` | `true` | 是否强制 Markdown 中的外部链接在新标签页中打开。在新标签页中打开时，链接会带上仅供屏幕阅读器读取的“(在新标签页中打开)”提示。此设置只作用于 Markdown 中的链接；主题自身在新标签页中打开的链接（例如仓库卡片和页脚）无论此设置如何都会带上该提示。 |
 
 ### 列表页
 
@@ -347,6 +348,7 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | `umamiAnalytics.scriptName` | script.js | 用于反广告屏蔽的 script.js 名称，由环境变量 `TRACKER_SCRIPT_NAME` 配置。 |
 | `umamiAnalytics.enableTrackEvent` | true | 默认会自动添加 Umami Track Event。如果你不想添加 Event，那学需要设置为 `false`。 |
 | `umamiAnalytics.integrity` | 无 | Umami 跟踪脚本的可选 SRI 哈希值。配置后会自动添加 `crossorigin="anonymous"`。脚本服务器必须支持 CORS，且脚本内容发生变化时需要更新哈希值。 |
+| `umamiAnalytics.beforeSend` | 无 | Umami 发送数据前调用的全局 JavaScript 函数名称，可用于修改或丢弃数据。示例请参阅 [Analytics 文档]({{< ref "partials#analytics" >}})。 |
 
 ### Seline Analytics
 
@@ -398,6 +400,13 @@ Blowfish 提供了大量控制主题功能的配置参数，下面的表格中�
 | 名称                     | 默认值   | 描述 |
 | ------------------------ | --------- |-------------|
 | `advertisement.adsense` | _无_ | 您的 Google AdSense 发布商 ID (例如 `ca-pub-1234567890abcdef`)。设置此参数可在您的网站上启用 AdSense 广告。 |
+
+### Release
+
+| 名称 | 默认值 | 描述 |
+| --- | --- | --- |
+| `release.lookup` | `true` | 是否在构建时通过 `repo` 的 GitHub 或 Forgejo/Gitea API 解析 [`button` 短代码]({{< ref "shortcodes#button" >}}) 的 `version="latest"`（先取最新发布，再取最新标签）。离线构建时设为 `false`。 |
+| `release.version` | _无_ | 查询无结果或已禁用查询时，`version="latest"` 显示的版本。 |
 
 ## 其他配置文件
 

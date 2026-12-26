@@ -289,6 +289,29 @@ Get started
 Get started
 {{< /button >}}
 
+**Example with icon and version badge:**
+
+Download buttons can show an icon and a version badge next to the label.
+
+<!-- prettier-ignore-start -->
+| Parameter | Description |
+| --- | --- |
+| `icon` | **Optional.** Name of an icon from `assets/icons`, e.g. `download`, `apple` or `microsoft`. |
+| `iconPosition` | **Optional.** `left` (default) or `right`. |
+| `version` | **Optional.** Shows a version badge after the label. A fixed value such as `v1.2.0` is printed as is. `latest` is resolved at build time: newest release of `repo`, then its newest tag, then [`release.version`]({{< ref "configuration#release" >}}). Without `version` no badge is shown. |
+| `repo` | **Required for `version="latest"`** unless `release.version` is set. Repository URL on GitHub, Codeberg or another Forgejo/Gitea server, e.g. `https://github.com/owner/name`. |
+<!-- prettier-ignore-end -->
+
+```md
+{{</* button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" */>}}
+Download
+{{</* /button */>}}
+```
+
+{{< button href="https://github.com/nunocoracao/blowfish/releases/latest" icon="download" version="latest" repo="https://github.com/nunocoracao/blowfish" >}}
+Download
+{{< /button >}}
+
 <br/><br/><br/>
 
 ## Carousel
@@ -459,12 +482,12 @@ Creates an obfuscated mailto link:
 
 ## Feature grid
 
-Build polished, responsive feature sections without repeating presentation markup. Use `feature-grid` as the container, then add one `feature` shortcode for each item. The grid defaults to three columns on large screens and can be set to four.
+Build polished, responsive feature sections without repeating presentation markup. Use `feature-grid` as the container, then add one `feature` shortcode for each item. The grid defaults to three columns on large screens and supports one to five columns.
 
 <!-- prettier-ignore-start -->
 | Parameter | Description |
 | --- | --- |
-| `columns` | Optional number of large-screen columns: `3` (default) or `4`. |
+| `columns` | Optional number of large-screen columns: `1`, `2`, `3` (default), `4`, or `5`. Other values use the default of `3`. |
 | `icon` | Icon name for a feature. Defaults to `wand-magic-sparkles`. |
 | `title` | Feature title. Markdown is supported. |
 | `url` | Optional destination for the feature link. |
